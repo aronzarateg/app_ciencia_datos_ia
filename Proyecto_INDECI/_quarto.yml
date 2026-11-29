@@ -6,9 +6,11 @@ project:
   execute-dir: project
   render:
     - index.qmd
-    - sesiones/*.qmd
-    - sesiones/*.md
-    - articulo/*.qmd
+    - "*.qmd"
+    - "sesiones/*.qmd"
+    - "articulo/*.qmd"
+    - "!sesiones/*.md"
+    - "!articulo/*.md"
 
 website:
   title: "INDECI | Bitácora"
@@ -41,6 +43,8 @@ website:
             href: sesiones/S05S06_entregable_unidad2.qmd
           - text: "S05-06 - Lectura Markdown"
             href: sesiones/S05S06_entregable_unidad2.md
+          - text: "S07-08 - Random Forest, SHAP y LIME"
+            href: sesiones/S07S08_RF_INDECI.qmd
       - text: "Artículo científico"
         icon: file-earmark-text
         href: articulo/index.qmd

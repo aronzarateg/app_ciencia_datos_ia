@@ -1,0 +1,30 @@
+{
+  "semilla": 2026,
+  "arboles": 40,
+  "umbral": 0.06,
+  "n_train": 72300,
+  "n_test": 34001,
+  "sha256_csv": "3ab0c0aa78bae9c45c2951b11d343b8f0b230e451b48f0e83f01cf1ebbe4ca21",
+  "sklearn_version": "1.8.0",
+  "python_version": "3.13.5",
+  "diferencia_maxima_predicciones": 2.220446049250313e-16,
+  "caso_indice_test": 20247,
+  "caso_probabilidad": 0.059893162393162405,
+  "caso_real": 1,
+  "caso_predictoras": {
+    "PELIGRO": "LLUVIA INTENSA",
+    "DPTO.": "AMAZONAS",
+    "REGIÓN NATURAL": "SIERRA",
+    "MES": "SETIEMBRE",
+    "AÑO": "2025"
+  },
+  "columnas_categoricas": [
+    "PELIGRO",
+    "DPTO.",
+    "REGIÓN NATURAL",
+    "MES"
+  ],
+  "columnas_numericas": [
+    "AÑO"
+  ]
+}

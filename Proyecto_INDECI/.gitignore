@@ -1,17 +1,22 @@
-# Datos originales y versiones procesadas: se mantienen localmente
-datos/00_original/*.csv
-datos/01_procesados/*.csv
-datos/01_procesados/*.xlsx
-
-# Archivos temporales y resultados de renderizado
-.Rhistory
-.RData
-.Rproj.user/
+# RStudio y Quarto
+_site/
 .quarto/
 _output/
-*_files/
-*.html
+.Rproj.user/
+.Rhistory
+
+# Datos originales y procesados
+datos/00_original/
+datos/01_procesados/
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# Archivos temporales
 ~$*
 
-/.quarto/
-**/*.quarto_ipynb
+# Información privada
+.env
+.streamlit/secrets.toml

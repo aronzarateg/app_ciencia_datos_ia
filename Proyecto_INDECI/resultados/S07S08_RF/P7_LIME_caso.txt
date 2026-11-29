@@ -1,0 +1,11 @@
+ATENCION: LIME en columnas one-hot es una aproximacion local y puede generar combinaciones imposibles.
+cat__PELIGRO_SEQUIA <= 0.00: +0.13983
+cat__PELIGRO_BAJAS TEMPERATURAS <= 0.00: +0.13217
+cat__PELIGRO_EROSION <= 0.00: -0.13119
+cat__DPTO._JUNIN <= 0.00: -0.11380
+cat__DPTO._AMAZONAS > 0.00: +0.09830
+cat__DPTO._AREQUIPA <= 0.00: +0.09702
+cat__DPTO._MADRE DE DIOS <= 0.00: -0.09451
+cat__DPTO._SAN MARTIN <= 0.00: -0.09140
+num__AÑO > 2019.00: -0.07657
+cat__PELIGRO_PLAGAS <= 0.00: +0.05066

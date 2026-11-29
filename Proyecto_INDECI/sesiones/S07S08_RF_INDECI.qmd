@@ -1,0 +1,64 @@
+---
+title: "Sesiones 7 y 8 | Random Forest aplicado a INDECI"
+subtitle: "Del registro original a la explicacion de las predicciones"
+author: "Proyecto INDECI"
+lang: es
+format:
+  html:
+    toc: true
+    toc-depth: 2
+execute:
+  echo: false
+---
+
+## Proposito del laboratorio
+
+Adaptar los pasos P1-P8 del laboratorio del 29 de noviembre a los registros de emergencias naturales de INDECI. El resultado es **presencia de damnificados** en un registro distrital de emergencia. El enfoque es retrospectivo y no constituye una alerta temprana.
+
+## Datos y particion
+
+Se consideraron 106 301 registros del periodo 2003-2025: 29 653 reportaron damnificados. Los anos 2003-2022 conformaron el desarrollo (72 300 registros) y 2023-2025 la prueba final (34 001 registros). Se usaron cinco variables predictoras: peligro, departamento, region natural, mes y ano.
+
+## Etapas P1-P8
+
+1. **P1:** cargar el CSV y separar la prueba temporal.
+2. **P2:** entrenar el bosque y evaluar cinco pliegues temporales (2018-2022).
+3. **P3:** probar seis combinaciones de hiperparametros sin utilizar la prueba final.
+4. **P4:** generar curva ROC y elegir umbral con validacion.
+5. **P5:** evaluar una vez la prueba 2023-2025.
+6. **P6:** analizar variables mediante SHAP.
+7. **P7:** explicar un caso individual con SHAP y LIME.
+8. **P8:** escenarios hipoteticos y conclusiones del experimento.
+
+## Resultados de una corrida rapida de comprobacion
+
+Se empleo un Random Forest con 40 arboles, sin busqueda de parametros. Esto **no equivale al ajuste completo de 300 arboles** de la guia docente.
+
+| Indicador | Resultado |
+|---|---:|
+| AUC de validacion (5 anos, media y DE) | 0,7081 +/- 0,0317 |
+| AUC de prueba 2023-2025 | 0,6730 |
+| Umbral elegido por F2 en validacion | 0,06 |
+| Sensibilidad en prueba, umbral 0,50 | 31,4 % |
+| Sensibilidad en prueba, umbral 0,06 | 88,2 % |
+| Especificidad en prueba, umbral 0,06 | 32,4 % |
+
+![Curva ROC de validacion](../resultados/S07S08_RF/P4_ROC_validacion.png){fig-cap="Figura 1. Curva ROC obtenida de validaciones temporales con el bosque de comprobacion."}
+
+![Matriz de confusion de prueba](../resultados/S07S08_RF/P5_matriz_confusion.png){fig-cap="Figura 2. Matriz de confusion en la prueba final con umbral seleccionado por F2 en validacion."}
+
+El descenso del umbral aumenta la sensibilidad, pero tambien las falsas alarmas. Estos resultados deben evaluarse por su utilidad real y no solo por el AUC.
+
+## Importancia de variables (SHAP aproximado)
+
+En la muestra analizada destacaron el **anio**, el **peligro lluvia intensa**, el **peligro bajas temperaturas**, la **region natural sierra** y el **mes de marzo**. Se utilizo una aproximacion rapida de SHAP (metodo Saabas) sobre 25 registros del periodo de prueba. Esto permite ilustrar la interpretacion del modelo, pero no sustenta afirmaciones causales ni sustituye una evaluacion de estabilidad de las explicaciones.
+
+![SHAP aproximado, muestra de prueba](../resultados/S07S08_RF/P6_SHAP_resumen.png){fig-cap="Figura 3. Contribuciones aproximadas SHAP en una muestra de 25 registros. Los resultados describen el modelo."}
+
+## Reproducibilidad
+
+- Codigo Python: `scripts/S07S08_RF_INDECI.py`
+- Notebook Colab: `notebooks/S07S08_RF_INDECI_Colab.ipynb`
+- Resultados y controles: `resultados/S07S08_RF/`
+
+Para realizar el laboratorio completo se recomienda activar la grilla de hiperparametros y utilizar los 300 arboles del ejercicio docente. La base original permanece inalterada.

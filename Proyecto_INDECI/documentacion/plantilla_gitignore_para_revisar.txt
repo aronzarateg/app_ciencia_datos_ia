@@ -1,0 +1,14 @@
+# Revisar antes de fusionar con el .gitignore ya existente:
+.Rproj.user/
+.Rhistory
+.quarto/
+_site/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+*.pyc
+# No publicar base original ni sus derivados identificables sin verificar la licencia:
+datos/00_original/*
+datos/01_procesados/*
+datos/01_intermedios/*
