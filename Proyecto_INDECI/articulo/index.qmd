@@ -214,3 +214,9 @@ Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model p
 Quiliche, R., Maçaira, P., Baião, F. A., & Leiras, A. (2025). Identifying final demand points for aid in the aftermath of sudden-onset climate-related disasters in Peru: A supervised learning approach. *International Journal of Disaster Risk Reduction, 127*, 105593. https://doi.org/10.1016/j.ijdrr.2025.105593
 
 Ribeiro, M. T., Singh, S., & Guestrin, C. (2016). “Why should I trust you?”: Explaining the predictions of any classifier. *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*, 1135–1144. https://doi.org/10.1145/2939672.2939778
+
+## Disponibilidad de datos y código
+
+Los datos utilizados proceden de los registros públicos del Instituto Nacional de Defensa Civil (INDECI), correspondientes al periodo 2003–2025. El código fuente, los procedimientos de modelado, los documentos de Quarto y los resultados reproducibles se encuentran disponibles en el repositorio de GitHub: https://github.com/aronzarateg/app_ciencia_datos_ia.
+
+La versión publicada del repositorio fue archivada en Zenodo con el DOI: https://doi.org/10.5281/zenodo.24659089. Los datos originales y las versiones procesadas excluidas del repositorio deben obtenerse desde su fuente oficial siguiendo la documentación del proyecto.
