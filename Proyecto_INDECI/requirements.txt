@@ -1,0 +1,15 @@
+# Dependencias Python utilizadas por los scripts del proyecto INDECI.
+# Versiones orientativas, NO un lock reproducible del entrenamiento.
+numpy>=2,<3
+pandas>=2.2,<3
+scikit-learn==1.8.0
+scipy>=1.13
+matplotlib>=3.8
+joblib>=1.4
+xgboost>=2
+lightgbm>=4
+torch>=2
+shap>=0.46
+lime>=0.2
+streamlit>=1.42,<2
+plotly>=5.24,<7
